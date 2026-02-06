@@ -17,16 +17,23 @@ function App() {
     setQuiz([]);
 
     try {
-      const res = await fetch(
-      `https://ai-wiki-quiz-generator-9n23.onrender.com/generate-quiz?url=${encodeURIComponent(url)}`,
-     { method: "POST" }
+  const res = await fetch(
+    `https://ai-wiki-quiz-generator-9n23.onrender.com/generate-quiz?url=${encodeURIComponent(url)}`,
+    { method: "POST" }
+  );
 
-      );
-      const data = await res.json();
-      setQuiz(data.quiz.quiz);
-    } catch {
-      alert("Backend error");
-    }
+  if (!res.ok) {
+    throw new Error("Server error");
+  }
+
+  const data = await res.json();
+  setQuiz(data.quiz.quiz);
+
+} catch (err) {
+  console.error(err);
+  alert("Backend error — please try again");
+}
+
 
     setLoading(false);
   };
